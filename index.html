@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aventura de los Números - Valor Posicional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Comic Neue', cursive;
+            background-color: #f0f9ff;
+        }
+        
+        .card-scale {
+            transition: transform 0.2s;
+        }
+        
+        .card-scale:hover {
+            transform: scale(1.05);
+        }
+
+        .number-box {
+            background: white;
+            border: 4px solid #3b82f6;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .bg-unidades { background-color: #fef3c7; border-color: #f59e0b; }
+        .bg-miles { background-color: #dcfce7; border-color: #10b981; }
+        .bg-millones { background-color: #dbeafe; border-color: #3b82f6; }
+        .bg-mil-millones { background-color: #f3e8ff; border-color: #a855f7; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-blue-600 mb-2">🚀 ¡Aventura de los Números!</h1>
+            <p class="text-xl text-gray-700">Explora el valor de cada letra y conviértete en un experto.</p>
+        </header>
+
+        <!-- Sección de Referencia -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800 border-b-4 border-yellow-400 inline-block">📚 Diccionario de Valores</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Unidades -->
+                <div class="card-scale number-box bg-unidades">
+                    <span class="text-3xl font-bold block text-yellow-700">U</span>
+                    <span class="text-sm font-semibold text-yellow-600">Unidad</span>
+                    <div class="text-xl font-bold mt-2">1</div>
+                </div>
+                <div class="card-scale number-box bg-unidades">
+                    <span class="text-3xl font-bold block text-yellow-700">D</span>
+                    <span class="text-sm font-semibold text-yellow-600">Decena</span>
+                    <div class="text-xl font-bold mt-2">10</div>
+                </div>
+                <div class="card-scale number-box bg-unidades">
+                    <span class="text-3xl font-bold block text-yellow-700">C</span>
+                    <span class="text-sm font-semibold text-yellow-600">Centena</span>
+                    <div class="text-xl font-bold mt-2">100</div>
+                </div>
+
+                <!-- Miles -->
+                <div class="card-scale number-box bg-miles">
+                    <span class="text-3xl font-bold block text-green-700">UM</span>
+                    <span class="text-sm font-semibold text-green-600">Unidad de Mil</span>
+                    <div class="text-xl font-bold mt-2">1.000</div>
+                </div>
+                <div class="card-scale number-box bg-miles">
+                    <span class="text-3xl font-bold block text-green-700">DM</span>
+                    <span class="text-sm font-semibold text-green-600">Decena de Mil</span>
+                    <div class="text-xl font-bold mt-2">10.000</div>
+                </div>
+                <div class="card-scale number-box bg-miles">
+                    <span class="text-3xl font-bold block text-green-700">CM</span>
+                    <span class="text-sm font-semibold text-green-600">Centena de Mil</span>
+                    <div class="text-xl font-bold mt-2">100.000</div>
+                </div>
+
+                <!-- Millones -->
+                <div class="card-scale number-box bg-millones">
+                    <span class="text-3xl font-bold block text-blue-700">UMi</span>
+                    <span class="text-sm font-semibold text-blue-600">Unidad de Millón</span>
+                    <div class="text-xl font-bold mt-2 text-xs md:text-lg">1.000.000</div>
+                </div>
+                <div class="card-scale number-box bg-millones">
+                    <span class="text-3xl font-bold block text-blue-700">DMi</span>
+                    <span class="text-sm font-semibold text-blue-600">Decena de Millón</span>
+                    <div class="text-xl font-bold mt-2 text-xs md:text-lg">10.000.000</div>
+                </div>
+                <div class="card-scale number-box bg-millones">
+                    <span class="text-3xl font-bold block text-blue-700">CMi</span>
+                    <span class="text-sm font-semibold text-blue-600">Centena de Millón</span>
+                    <div class="text-xl font-bold mt-2 text-xs md:text-lg">100.000.000</div>
+                </div>
+
+                <!-- Mil Millones -->
+                <div class="card-scale number-box bg-mil-millones">
+                    <span class="text-3xl font-bold block text-purple-700">UMMi</span>
+                    <span class="text-sm font-semibold text-purple-600 text-[10px] md:text-sm">Unidad Mil Millones</span>
+                    <div class="text-xl font-bold mt-2 text-[10px] md:text-sm">1.000.000.000</div>
+                </div>
+                <div class="card-scale number-box bg-mil-millones">
+                    <span class="text-3xl font-bold block text-purple-700">DMMi</span>
+                    <span class="text-sm font-semibold text-purple-600 text-[10px] md:text-sm">Decena Mil Millones</span>
+                    <div class="text-xl font-bold mt-2 text-[10px] md:text-sm">10.000.000.000</div>
+                </div>
+                <div class="card-scale number-box bg-mil-millones">
+                    <span class="text-3xl font-bold block text-purple-700">CMMi</span>
+                    <span class="text-sm font-semibold text-purple-600 text-[10px] md:text-sm">Centena Mil Millones</span>
+                    <div class="text-xl font-bold mt-2 text-[10px] md:text-sm">100.000.000.000</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculadora Interactiva -->
+        <section class="bg-white p-6 rounded-2xl shadow-xl border-4 border-dashed border-blue-400 mb-12">
+            <h2 class="text-2xl font-bold mb-4 text-center text-blue-600">✨ Convertidor Mágico</h2>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                <input type="number" id="calc-input" placeholder="Cantidad" class="p-4 border-2 border-blue-300 rounded-xl w-full md:w-48 text-2xl text-center focus:outline-none focus:border-blue-500">
+                <select id="calc-unit" class="p-4 border-2 border-blue-300 rounded-xl w-full md:w-64 text-xl bg-white focus:outline-none">
+                    <optgroup label="Unidades Básicas">
+                        <option value="1">U (Unidades)</option>
+                        <option value="10">D (Decenas)</option>
+                        <option value="100">C (Centenas)</option>
+                    </optgroup>
+                    <optgroup label="Miles">
+                        <option value="1000">UM (U. de Mil)</option>
+                        <option value="10000">DM (D. de Mil)</option>
+                        <option value="100000">CM (C. de Mil)</option>
+                    </optgroup>
+                    <optgroup label="Millones">
+                        <option value="1000000">UMi (U. de Millón)</option>
+                        <option value="10000000">DMi (D. de Millón)</option>
+                        <option value="100000000">CMi (C. de Millón)</option>
+                    </optgroup>
+                    <optgroup label="Mil Millones">
+                        <option value="1000000000">UMMi (U. Mil Mill.)</option>
+                        <option value="10000000000">DMMi (D. Mil Mill.)</option>
+                        <option value="100000000000">CMMi (C. Mil Mill.)</option>
+                    </optgroup>
+                </select>
+                <div class="text-3xl font-bold text-gray-400 hidden md:block">=</div>
+                <div id="calc-result" class="p-4 bg-yellow-100 border-2 border-yellow-400 rounded-xl w-full md:min-w-[300px] text-2xl text-center font-bold text-yellow-700 break-all">
+                    Resultado: 0
+                </div>
+            </div>
+        </section>
+
+        <!-- Juego de Desafío -->
+        <section class="bg-blue-600 text-white p-8 rounded-2xl shadow-2xl mb-12">
+            <div class="text-center mb-6">
+                <h2 class="text-3xl font-bold mb-2">🎮 ¡Desafío de Genios!</h2>
+                <p class="text-blue-100">¿Cuánto vale esta letra? ¡Adivina!</p>
+            </div>
+            
+            <div id="game-container" class="max-w-md mx-auto bg-white text-gray-800 p-6 rounded-xl text-center">
+                <div id="question-text" class="text-5xl font-bold text-blue-600 mb-6">?</div>
+                <div id="options-container" class="grid grid-cols-1 gap-3">
+                    <!-- Options go here -->
+                </div>
+                <div id="game-feedback" class="mt-4 font-bold text-lg hidden"></div>
+                <button onclick="nextRound()" class="mt-6 bg-green-500 hover:bg-green-600 text-white px-8 py-2 rounded-full font-bold transition">Nueva Pregunta</button>
+            </div>
+        </section>
+
+        <footer class="text-center text-gray-500 pb-8">
+            Diseñado para aprender jugando ,
+            Desarrollado por Alex Cruz Ticona 🍎
+        </footer>
+    </div>
+
+    <script>
+        const data = [
+            { label: 'U', value: 1, name: 'Unidad' },
+            { label: 'D', value: 10, name: 'Decena' },
+            { label: 'C', value: 100, name: 'Centena' },
+            { label: 'UM', value: 1000, name: 'Unidad de Mil' },
+            { label: 'DM', value: 10000, name: 'Decena de Mil' },
+            { label: 'CM', value: 100000, name: 'Centena de Mil' },
+            { label: 'UMi', value: 1000000, name: 'Unidad de Millón' },
+            { label: 'DMi', value: 10000000, name: 'Decena de Millón' },
+            { label: 'CMi', value: 100000000, name: 'Centena de Millón' },
+            { label: 'UMMi', value: 1000000000, name: 'Unidad de Mil Millones' },
+            { label: 'DMMi', value: 10000000000, name: 'Decena de Mil Millones' },
+            { label: 'CMMi', value: 100000000000, name: 'Centena de Mil Millones' }
+        ];
+
+        // --- Logic for Interactive Calculator ---
+        const calcInput = document.getElementById('calc-input');
+        const calcUnit = document.getElementById('calc-unit');
+        const calcResult = document.getElementById('calc-result');
+
+        function updateCalc() {
+            const num = parseFloat(calcInput.value) || 0;
+            // Handle BigInt for large numbers to avoid scientific notation
+            const unit = BigInt(calcUnit.value);
+            const total = BigInt(Math.floor(num)) * unit;
+            
+            calcResult.innerText = "Valor: " + total.toLocaleString('es-ES');
+        }
+
+        calcInput.addEventListener('input', updateCalc);
+        calcUnit.addEventListener('change', updateCalc);
+
+        // --- Logic for the Game ---
+        let currentQuestion;
+
+        function nextRound() {
+            const feedback = document.getElementById('game-feedback');
+            feedback.classList.add('hidden');
+            
+            // Pick a random data point
+            currentQuestion = data[Math.floor(Math.random() * data.length)];
+            document.getElementById('question-text').innerText = currentQuestion.label;
+
+            // Generate options using BigInt for precision in comparison
+            let options = [currentQuestion.value];
+            while(options.length < 3) {
+                let randomVal = data[Math.floor(Math.random() * data.length)].value;
+                if(!options.includes(randomVal)) options.push(randomVal);
+            }
+            options.sort(() => Math.random() - 0.5);
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "p-3 border-2 border-blue-200 rounded-lg hover:bg-blue-50 font-bold text-lg transition";
+                btn.innerText = opt.toLocaleString('es-ES');
+                btn.onclick = () => checkAnswer(opt);
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selected) {
+            const feedback = document.getElementById('game-feedback');
+            feedback.classList.remove('hidden');
+            if(selected === currentQuestion.value) {
+                feedback.innerHTML = "✅ ¡Excelente! Vale " + selected.toLocaleString('es-ES');
+                feedback.className = "mt-4 font-bold text-lg text-green-600";
+            } else {
+                feedback.innerHTML = "❌ ¡Casi! Intenta de nuevo.";
+                feedback.className = "mt-4 font-bold text-lg text-red-600";
+            }
+        }
+
+        // Initialize
+        window.onload = () => {
+            nextRound();
+        };
+    </script>
+</body>
+</html>
